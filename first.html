@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Favicon (Browser Tab Icon) -->
+    <link rel="icon" type="image/x-icon" href="17757540676ab3888.png">
+    <!-- OR if it's a PNG: -->
+    <!-- <link rel="icon" type="image/png" href="17757540676ab3 - Copy.png"> -->
+    
+    <!-- Title (Text Only) -->
+    <title>BROK</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111111;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Container for the loader */
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 1s ease-in-out 6s forwards;
+        }
+
+        /* The rotating icon - Now an image */
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            animation: rotate 6s linear infinite, pulse 2s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Image styling - replaces SVG */
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+            animation: inherit; /* Inherits rotate & pulse from parent */
+        }
+
+        /* Rotation animation */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Pulse glow effect */
+        @keyframes pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.8));
+            }
+        }
+
+        /* Fade out animation */
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+
+        /* BROK text styling */
+        .brand-text {
+            margin-top: 30px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #ffffff;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out 5.5s forwards, fadeOutText 0.5s ease-in 6.5s forwards;
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOutText {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Loading bar */
+        .loading-bar {
+            width: 200px;
+            height: 2px;
+            background: #333;
+            border-radius: 2px;
+            margin-top: 40px;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out 0.5s forwards;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            width: 0%;
+            animation: loadProgress 6s ease-out forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Screen fade to black then redirect */
+        .screen-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111111;
+            opacity: 0;
+            pointer-events: none;
+            animation: transitionIn 0.5s ease-in 6.5s forwards;
+        }
+
+        @keyframes transitionIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Loader Container -->
+    <div class="loader-container" id="loader">
+        <!-- Rotating Logo Image -->
+        <div class="logo-icon">
+            <!-- 🔁 REPLACE 'your-logo.png' WITH YOUR ACTUAL IMAGE PATH -->
+            <img src="17757540676ab3 - Copy.png" alt="BROK Logo">
+        </div>
+
+        <!-- Loading Progress Bar -->
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <!-- BROK Text -->
+        <div class="brand-text">BROK</div>
+    </div>
+
+    <!-- Transition Screen -->
+    <div class="screen-transition"></div>
+
+    <script>
+        // Redirect after 7 seconds (6s rotation + 1s fade)
+        setTimeout(() => {
+            window.location.href = 'homepage.html';
+        }, 7000);
+
+        // Optional: Allow skip on click
+        document.addEventListener('click', () => {
+            window.location.href = 'homepage.html';
+        });
+
+        // Optional: Allow skip on keypress
+        document.addEventListener('keydown', () => {
+            window.location.href = 'mobasher.html';
+        });
+    </script>
+</body>
+</html>
